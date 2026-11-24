@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>요한복음 100편 대모험! 어린이 성경 놀이터 완전판</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 12px;
+    background: linear-gradient(180deg, #e7f5ff 0%, #fff9db 50%, #f3f0ff 100%);
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    color: #2b2d42;
+    overflow-x: hidden;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+
+  #confetti-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 99999;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #228be6 0%, #7950f2 100%);
+    border-radius: 28px; padding: 34px 24px 28px 24px; text-align: center;
+    color: #ffffff; box-shadow: 0 12px 30px rgba(121, 80, 242, 0.3);
+    margin-bottom: 20px; border: 4px solid #ffd43b; position: relative;
+  }
+
+  .quick-nav {
+    display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 24px; position: sticky; top: 8px; z-index: 100;
+    background: rgba(255,255,255,0.95); padding: 10px; border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08); backdrop-filter: blur(6px);
+  }
+  .nav-pill {
+    text-decoration: none; font-size: 12.5px; font-weight: bold;
+    padding: 6px 12px; border-radius: 15px; color: #2b2d42;
+    background: #f1f3f5; transition: all 0.2s;
+  }
+  .nav-pill:hover { background: #7950f2; color: #fff; }
+
+  .section-box {
+    border-radius: 24px; padding: 24px; margin-bottom: 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07); background: #ffffff;
+  }
+  .cinema-box { border: 4px solid #ffd43b; background: #fffdf5; }
+  .bingo-box { border: 4px solid #ff922b; background: #fff4e6; }
+  .sync-box { border: 4px solid #9775fa; background: #f8f0fc; }
+  .piano-box { border: 4px solid #f06595; background: #fff0f6; }
+  .speed-box { border: 4px solid #fcc419; background: #fff9db; }
+  .escape-box { border: 4px solid #20c997; background: #e6fcf5; }
+  .tug-box { border: 4px solid #ff6b6b; background: #fff5f5; }
+  .card-box { border: 4px solid #3bc9db; background: #e3fafc; }
+  .stamp-box { border: 4px solid #339af0; background: #f8fbff; }
+  .guide-box { border: 4px solid #868e96; background: #f8f9fa; }
+
+  .pl-btn, .mode-btn {
+    background: #ffffff; color: #2b2d42; border: 2px solid #ffd43b;
+    padding: 8px 14px; border-radius: 25px; font-size: 13.5px;
+    font-weight: bold; cursor: pointer; transition: all 0.2s;
+  }
+  .pl-btn.active { background: #ff6b6b; color: #ffffff; border-color: #ff6b6b; }
+  .pl-btn.custom-movie { border-color: #339af0; background: #e7f5ff; color: #1864ab; }
+  .pl-btn.custom-movie.active { background: #228be6; color: #ffffff; border-color: #228be6; }
+  .mode-btn { border-color: #845ef7; color: #5f3dc4; }
+  .mode-btn.active { background: #845ef7; color: #ffffff; }
+
+  /* 빙고판 */
+  .bingo-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 8px; max-width: 640px; margin: 0 auto;
+  }
+  .bingo-cell {
+    background: #ffffff; border: 2px solid #ffc078; border-radius: 14px;
+    padding: 8px 5px; min-height: 74px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; font-size: 12px;
+    font-weight: bold; line-height: 1.3; cursor: pointer; user-select: none;
+    word-break: keep-all;
+  }
+  .bingo-cell.checked {
+    background: linear-gradient(135deg, #ff922b, #f76707);
+    color: #ffffff; border-color: #d9480f;
+  }
+
+  /* 피아노 건반 */
+  .piano-keys {
+    display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+    max-width: 680px; margin: 16px auto;
+  }
+  .p-key {
+    width: 62px; height: 115px; border-radius: 0 0 14px 14px;
+    border: 3px solid #2b2d42; background: #ffffff;
+    font-weight: bold; font-size: 14px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    align-items: center; padding-bottom: 12px; box-shadow: 0 5px 0 #adb5bd;
+  }
+  .p-key:active { transform: translateY(4px); box-shadow: 0 1px 0 #adb5bd; }
+  .p-key.target-glow {
+    background: #ffe066 !important; border-color: #f06595;
+    transform: scale(1.06); box-shadow: 0 0 16px rgba(240, 101, 149, 0.7);
+  }
+
+  /* 싱크로율 게이지 */
+  .sync-meter-bg {
+    width: 100%; height: 24px; background: #e9ecef;
+    border-radius: 14px; overflow: hidden; margin: 10px 0; border: 2px solid #dee2e6;
+  }
+  .sync-meter-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #fcc419, #51cf66, #339af0);
+    transition: width 0.7s ease;
+  }
+  @keyframes pulseMic {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .recording { animation: pulseMic 1.1s infinite; background: #fa5252 !important; }
+
+  .lock-input {
+    width: 48px; height: 58px; font-size: 24px; font-weight: bold; text-align: center;
+    border: 3px solid #12b886; border-radius: 14px; background: #fff; color: #087f5b;
+  }
+
+  .stamp-cell {
+    background: #ffffff; border: 2px dashed #adb5bd; border-radius: 14px;
+    height: 60px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; cursor: pointer; user-select: none;
+  }
+  .stamp-cell.stamped { background: #fff3bf; border: 2px solid #fcc419; }
+
+  /* 관리자 전용 버튼 스타일 */
+  .admin-action-btn {
+    width: 100%; padding: 12px 16px; margin-bottom: 10px;
+    border-radius: 14px; border: none; font-size: 14.5px;
+    font-weight: bold; cursor: pointer; text-align: left;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: transform 0.15s;
+  }
+  .admin-action-btn:hover { transform: translateX(4px); }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+
+  <!-- 0. 상단 환영 배너 & 선생님·부모님 전용 관리메뉴 버튼 -->
+  <div class="hero-banner">
+    <button onclick="openAdminPanel()" style="position: absolute; top: 14px; right: 16px; background: #2b2d42; color: #ffd43b; border: 2px solid #ffd43b; padding: 6px 14px; border-radius: 16px; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">🔐 선생님·부모님 관리메뉴</button>
+    <div style="font-size: 46px; margin-bottom: 6px;">🎬🎯🎙️🎹⏱️🔐🏆</div>
+    <div style="font-size: 12.5px; font-weight: bold; background: rgba(0,0,0,0.25); display: inline-block; padding: 4px 14px; border-radius: 20px; margin-bottom: 8px;">COMPLETE KIDS BIBLE PLAYGROUND</div>
+    <h1 style="margin: 0 0 8px 0; font-size: 26px;">요한복음 100편 대모험 & 성경 놀이터 완전판!</h1>
+    <p style="margin: 0; font-size: 14.5px;">무료 영화 + 100편 애니 + 빙고 + 싱크로율 챌린지 + 피아노 + 스피드 퀴즈 + 방탈출 + 포토카드 + 상장까지!</p>
+  </div>
+
+  <!-- 빠른 이동 내비게이션 -->
+  <div class="quick-nav">
+    <a href="#stage-cinema" class="nav-pill">🎬 무료영화·극장</a>
+    <a href="#stage-bingo" class="nav-pill">🎯 장면빙고</a>
+    <a href="#stage-sync" class="nav-pill">🎙️ 싱크로율</a>
+    <a href="#stage-piano" class="nav-pill">🎹 말씀피아노</a>
+    <a href="#stage-speed" class="nav-pill">⏱️ 스피드퀴즈</a>
+    <a href="#stage-escape" class="nav-pill">🔐 방탈출</a>
+    <a href="#stage-tug" class="nav-pill">🪢 줄다리기</a>
+    <a href="#stage-card" class="nav-pill">💌 말씀카드</a>
+    <a href="#stage-stamp" class="nav-pill">🏅 100편도장</a>
+    <a href="#stage-guide" class="nav-pill">🔒 교사·부모가이드</a>
+  </div>
+
+  <!-- 1. 무료 공식 영화 & 100+편 애니메이션 극장 -->
+  <div id="stage-cinema" class="section-box cinema-box">
+    <div style="text-align: center; margin-bottom: 14px;">
+      <span style="background: #ff922b; color: white; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 20px;">STAGE 1. 100% 무료 공식 영화 & 100편 극장</span>
+      <h2 style="margin: 8px 0 4px 0; font-size: 22px;">🎬 요한복음 무료 장편 영화 & 애니메이션 100편</h2>
+    </div>
+
+    <div id="movie-btn-list" style="display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px;">
+      <button onclick="switchSearchPlaylist('LUMO Gospel of John Full Movie', this)" class="pl-btn active">🎞️ 무료 공식 영화: LUMO 요한복음 (전체)</button>
+      <button onclick="switchSearchPlaylist('어린이 예수 영화 전체보기', this)" class="pl-btn">👦 무료 장편: 어린이 예수 영화 (한국어)</button>
+      <button onclick="switchPlaylist('PLI2SV-Ojnw7nNx9btx9Ez8RcJokUzsXHl', this)" class="pl-btn">🇺🇸 영어 애니 전편 (21편)</button>
+      <button onclick="switchPlaylist('PLHZp_z2RSv21UHRQSuSeewrn_NngHK4v1', this)" class="pl-btn">🇰🇷 한국어 완결 (22편)</button>
+      <button onclick="switchSearchPlaylist('어린이 성경동화 요한복음 모음', this)" class="pl-btn">🌟 한국어 동화·랩챈트 (30+편)</button>
+      <button onclick="switchSingleVideo('P-im5JGt4PU', this)" class="pl-btn">🎵 영어 뮤지컬 풀버전</button>
+      <button onclick="openAdminAddMovie()" class="pl-btn" style="border-style: dashed; border-color: #868e96; color: #495057;">➕ 영화 추가 (교사용)</button>
+    </div>
+
+    <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 18px; overflow: hidden; background: #000;">
+      <iframe id="mega-yt-player" src="https://youtube.com" title="요한복음 무료 영화관" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- 2. 영화 속 요한복음 장면 찾기 5x5 빙고판 -->
+  <div id="stage-bingo" class="section-box bingo-box" style="text-align: center;">
+    <span style="background: #f76707; color: white; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 20px;">STAGE 2. 영화 관람 연계 놀이</span>
+    <h2 style="margin: 8px 0 4px 0; color: #d9480f; font-size: 22px;">🎯 영화 속 요한복음 명장면 5x5 빙고판!</h2>
+    <p style="margin: 0 0 12px 0; color: #495057; font-size: 14px;">영화를 보면서 해당 장면이 나올 때마다 눌러 체크하세요! <b>3줄 빙고</b> 완성 시 폭죽이 터집니다!</p>
+
+    <div style="display: flex; justify-content: center; gap: 14px; align-items: center; margin-bottom: 14px; flex-wrap: wrap;">
