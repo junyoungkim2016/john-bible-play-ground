@@ -1,202 +1,436 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>요한복음 100편 대모험! 어린이 성경 놀이터 완전판</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 20px 12px;
-    background: linear-gradient(180deg, #e7f5ff 0%, #fff9db 50%, #f3f0ff 100%);
-    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-    color: #2b2d42;
-    overflow-x: hidden;
-  }
-  .container { max-width: 960px; margin: 0 auto; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="요한복음 어린이 성경 영상과 놀이를 즐기는 성경 놀이터">
+  <title>요한복음 성경 놀이터</title>
+  <style>
+    :root {
+      --blue: #228be6;
+      --purple: #7950f2;
+      --yellow: #ffd43b;
+      --ink: #2b2d42;
+      --line: #e9ecef;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: linear-gradient(180deg, #e7f5ff 0%, #fff9db 55%, #f3f0ff 100%);
+      overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(960px, calc(100% - 24px)); margin: 20px auto 40px; }
+    .hero {
+      position: relative;
+      padding: 38px 20px 30px;
+      text-align: center;
+      color: white;
+      border: 4px solid var(--yellow);
+      border-radius: 28px;
+      background: linear-gradient(135deg, #228be6, #7950f2);
+      box-shadow: 0 12px 30px rgba(121,80,242,.24);
+    }
+    .hero h1 { margin: 8px 0; font-size: clamp(23px, 5vw, 34px); }
+    .hero p { margin: 0; line-height: 1.7; }
+    .badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 20px;
+      background: rgba(0,0,0,.22);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    .quick-nav {
+      position: sticky;
+      z-index: 100;
+      top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 16px 0 24px;
+      padding: 9px;
+      border: 1px solid rgba(0,0,0,.04);
+      border-radius: 20px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 6px 20px rgba(0,0,0,.08);
+      backdrop-filter: blur(6px);
+    }
+    .quick-nav a {
+      padding: 7px 11px;
+      border-radius: 14px;
+      color: var(--ink);
+      background: #f1f3f5;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .quick-nav a:hover { color: white; background: var(--purple); }
+    .section {
+      margin-bottom: 24px;
+      padding: 24px;
+      border: 4px solid var(--yellow);
+      border-radius: 24px;
+      background: #fffdf5;
+      box-shadow: 0 10px 30px rgba(0,0,0,.07);
+    }
+    .section h2 { margin: 8px 0 6px; text-align: center; }
+    .section-heading { text-align: center; }
+    .section-heading span {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      color: white;
+      background: #f76707;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .video-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .video-tab {
+      min-height: 48px;
+      border: 2px solid #ffd43b;
+      border-radius: 14px;
+      color: var(--ink);
+      background: white;
+      cursor: pointer;
+      font-weight: 900;
+    }
+    .video-tab.active { border-color: #228be6; color: white; background: #228be6; }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #101214;
+      box-shadow: 0 8px 22px rgba(0,0,0,.16);
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-help { margin: 12px 0 0; text-align: center; color: #5f6368; font-size: 13px; }
 
-  #confetti-canvas {
-    position: fixed; top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none; z-index: 99999;
-  }
+    .bingo { border-color: #ff922b; background: #fff4e6; }
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-width: 650px;
+      margin: 14px auto 0;
+    }
+    .bingo-cell {
+      min-height: 72px;
+      padding: 7px 4px;
+      border: 2px solid #ffc078;
+      border-radius: 12px;
+      background: white;
+      cursor: pointer;
+      font-size: clamp(10px, 2.3vw, 13px);
+      font-weight: 900;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .bingo-cell.checked { border-color: #d9480f; color: white; background: linear-gradient(135deg,#ff922b,#f76707); }
 
-  .hero-banner {
-    background: linear-gradient(135deg, #228be6 0%, #7950f2 100%);
-    border-radius: 28px; padding: 34px 24px 28px 24px; text-align: center;
-    color: #ffffff; box-shadow: 0 12px 30px rgba(121, 80, 242, 0.3);
-    margin-bottom: 20px; border: 4px solid #ffd43b; position: relative;
-  }
+    .quiz { border-color: #845ef7; background: #f8f0fc; }
+    .quiz-card { max-width: 650px; margin: 12px auto 0; text-align: center; }
+    .quiz-question { min-height: 65px; font-size: clamp(18px,4vw,24px); font-weight: 900; }
+    .answers { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
+    .answer {
+      min-height: 54px;
+      border: 2px solid #b197fc;
+      border-radius: 14px;
+      background: white;
+      cursor: pointer;
+      font-weight: 900;
+    }
+    .answer.correct { border-color: #2b8a3e; color: white; background: #40c057; }
+    .answer.wrong { border-color: #c92a2a; color: white; background: #fa5252; }
 
-  .quick-nav {
-    display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
-    margin-bottom: 24px; position: sticky; top: 8px; z-index: 100;
-    background: rgba(255,255,255,0.95); padding: 10px; border-radius: 20px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.08); backdrop-filter: blur(6px);
-  }
-  .nav-pill {
-    text-decoration: none; font-size: 12.5px; font-weight: bold;
-    padding: 6px 12px; border-radius: 15px; color: #2b2d42;
-    background: #f1f3f5; transition: all 0.2s;
-  }
-  .nav-pill:hover { background: #7950f2; color: #fff; }
+    .stamp { border-color: #339af0; background: #f8fbff; }
+    .stamp-grid { display: grid; grid-template-columns: repeat(10,1fr); gap: 6px; margin-top: 14px; }
+    .stamp-cell {
+      aspect-ratio: 1;
+      border: 2px dashed #adb5bd;
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+      font-size: clamp(10px,2.2vw,14px);
+    }
+    .stamp-cell.done { border-style: solid; border-color: #fcc419; background: #fff3bf; }
+    .progress { height: 18px; overflow: hidden; border-radius: 12px; background: #dee2e6; }
+    .progress div { width: 0; height: 100%; background: linear-gradient(90deg,#51cf66,#339af0); transition: width .3s; }
 
-  .section-box {
-    border-radius: 24px; padding: 24px; margin-bottom: 26px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.07); background: #ffffff;
-  }
-  .cinema-box { border: 4px solid #ffd43b; background: #fffdf5; }
-  .bingo-box { border: 4px solid #ff922b; background: #fff4e6; }
-  .sync-box { border: 4px solid #9775fa; background: #f8f0fc; }
-  .piano-box { border: 4px solid #f06595; background: #fff0f6; }
-  .speed-box { border: 4px solid #fcc419; background: #fff9db; }
-  .escape-box { border: 4px solid #20c997; background: #e6fcf5; }
-  .tug-box { border: 4px solid #ff6b6b; background: #fff5f5; }
-  .card-box { border: 4px solid #3bc9db; background: #e3fafc; }
-  .stamp-box { border: 4px solid #339af0; background: #f8fbff; }
-  .guide-box { border: 4px solid #868e96; background: #f8f9fa; }
+    #confetti { position: fixed; z-index: 9999; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .toast {
+      position: fixed;
+      z-index: 10000;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 120px);
+      max-width: calc(100% - 32px);
+      padding: 12px 18px;
+      border-radius: 14px;
+      color: white;
+      background: #2b2d42;
+      font-weight: 800;
+      text-align: center;
+      transition: transform .25s;
+    }
+    .toast.show { transform: translate(-50%, 0); }
 
-  .pl-btn, .mode-btn {
-    background: #ffffff; color: #2b2d42; border: 2px solid #ffd43b;
-    padding: 8px 14px; border-radius: 25px; font-size: 13.5px;
-    font-weight: bold; cursor: pointer; transition: all 0.2s;
-  }
-  .pl-btn.active { background: #ff6b6b; color: #ffffff; border-color: #ff6b6b; }
-  .pl-btn.custom-movie { border-color: #339af0; background: #e7f5ff; color: #1864ab; }
-  .pl-btn.custom-movie.active { background: #228be6; color: #ffffff; border-color: #228be6; }
-  .mode-btn { border-color: #845ef7; color: #5f3dc4; }
-  .mode-btn.active { background: #845ef7; color: #ffffff; }
-
-  /* 빙고판 */
-  .bingo-grid {
-    display: grid; grid-template-columns: repeat(5, 1fr);
-    gap: 8px; max-width: 640px; margin: 0 auto;
-  }
-  .bingo-cell {
-    background: #ffffff; border: 2px solid #ffc078; border-radius: 14px;
-    padding: 8px 5px; min-height: 74px; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; font-size: 12px;
-    font-weight: bold; line-height: 1.3; cursor: pointer; user-select: none;
-    word-break: keep-all;
-  }
-  .bingo-cell.checked {
-    background: linear-gradient(135deg, #ff922b, #f76707);
-    color: #ffffff; border-color: #d9480f;
-  }
-
-  /* 피아노 건반 */
-  .piano-keys {
-    display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
-    max-width: 680px; margin: 16px auto;
-  }
-  .p-key {
-    width: 62px; height: 115px; border-radius: 0 0 14px 14px;
-    border: 3px solid #2b2d42; background: #ffffff;
-    font-weight: bold; font-size: 14px; cursor: pointer;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    align-items: center; padding-bottom: 12px; box-shadow: 0 5px 0 #adb5bd;
-  }
-  .p-key:active { transform: translateY(4px); box-shadow: 0 1px 0 #adb5bd; }
-  .p-key.target-glow {
-    background: #ffe066 !important; border-color: #f06595;
-    transform: scale(1.06); box-shadow: 0 0 16px rgba(240, 101, 149, 0.7);
-  }
-
-  /* 싱크로율 게이지 */
-  .sync-meter-bg {
-    width: 100%; height: 24px; background: #e9ecef;
-    border-radius: 14px; overflow: hidden; margin: 10px 0; border: 2px solid #dee2e6;
-  }
-  .sync-meter-fill {
-    width: 0%; height: 100%;
-    background: linear-gradient(90deg, #ff6b6b, #fcc419, #51cf66, #339af0);
-    transition: width 0.7s ease;
-  }
-  @keyframes pulseMic {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-  }
-  .recording { animation: pulseMic 1.1s infinite; background: #fa5252 !important; }
-
-  .lock-input {
-    width: 48px; height: 58px; font-size: 24px; font-weight: bold; text-align: center;
-    border: 3px solid #12b886; border-radius: 14px; background: #fff; color: #087f5b;
-  }
-
-  .stamp-cell {
-    background: #ffffff; border: 2px dashed #adb5bd; border-radius: 14px;
-    height: 60px; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; cursor: pointer; user-select: none;
-  }
-  .stamp-cell.stamped { background: #fff3bf; border: 2px solid #fcc419; }
-
-  /* 관리자 전용 버튼 스타일 */
-  .admin-action-btn {
-    width: 100%; padding: 12px 16px; margin-bottom: 10px;
-    border-radius: 14px; border: none; font-size: 14.5px;
-    font-weight: bold; cursor: pointer; text-align: left;
-    display: flex; justify-content: space-between; align-items: center;
-    transition: transform 0.15s;
-  }
-  .admin-action-btn:hover { transform: translateX(4px); }
-</style>
+    @media (max-width: 600px) {
+      .container { width: min(100% - 16px, 960px); margin-top: 8px; }
+      .hero { padding: 28px 12px 22px; border-radius: 22px; }
+      .section { padding: 16px 10px; border-radius: 18px; }
+      .video-tabs { grid-template-columns: 1fr; }
+      .bingo-grid { gap: 4px; }
+      .bingo-cell { min-height: 58px; border-radius: 8px; }
+      .answers { grid-template-columns: 1fr; }
+      .stamp-grid { grid-template-columns: repeat(5,1fr); }
+    }
+  </style>
 </head>
 <body>
+  <canvas id="confetti"></canvas>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">요한복음 어린이 성경 놀이터</div>
+      <div style="font-size:44px;margin:8px 0">🎬🎯🎙️🎹</div>
+      <h1>요한복음 성경 놀이터</h1>
+      <p>영상으로 보고, 빙고를 만들고, 퀴즈도 풀어보세요!</p>
+    </header>
 
-<canvas id="confetti-canvas"></canvas>
+    <nav class="quick-nav" aria-label="빠른 이동">
+      <a href="#video">🎬 영상극장</a>
+      <a href="#bingo">🎯 장면빙고</a>
+      <a href="#quiz">❓ 퀴즈</a>
+      <a href="#stamp">🏅 도장판</a>
+    </nav>
 
-<div class="container">
+    <section class="section" id="video">
+      <div class="section-heading"><span>STAGE 1 · 영상 극장</span></div>
+      <h2>🎬 요한복음 영상 보기</h2>
+      <div class="video-tabs" role="tablist" aria-label="영상 선택">
+        <button class="video-tab active" data-video="P-im5JGt4PU">🎵 뮤지컬 풀버전</button>
+        <button class="video-tab" data-video="dQw4w9WgXcQ">🌟 어린이 성경 이야기</button>
+        <button class="video-tab" data-video="P-im5JGt4PU">📖 요한복음 애니메이션</button>
+      </div>
+      <div class="video-wrap">
+        <iframe id="youtube-player"
+          src="https://www.youtube-nocookie.com/embed/P-im5JGt4PU?rel=0&modestbranding=1"
+          title="요한복음 동영상"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <p class="video-help">영상이 보이지 않을 때는 네트워크 광고 차단기나 사내 인터넷 제한을 확인해 주세요.</p>
+    </section>
 
-  <!-- 0. 상단 환영 배너 & 선생님·부모님 전용 관리메뉴 버튼 -->
-  <div class="hero-banner">
-    <button onclick="openAdminPanel()" style="position: absolute; top: 14px; right: 16px; background: #2b2d42; color: #ffd43b; border: 2px solid #ffd43b; padding: 6px 14px; border-radius: 16px; font-size: 12.5px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">🔐 선생님·부모님 관리메뉴</button>
-    <div style="font-size: 46px; margin-bottom: 6px;">🎬🎯🎙️🎹⏱️🔐🏆</div>
-    <div style="font-size: 12.5px; font-weight: bold; background: rgba(0,0,0,0.25); display: inline-block; padding: 4px 14px; border-radius: 20px; margin-bottom: 8px;">COMPLETE KIDS BIBLE PLAYGROUND</div>
-    <h1 style="margin: 0 0 8px 0; font-size: 26px;">요한복음 100편 대모험 & 성경 놀이터 완전판!</h1>
-    <p style="margin: 0; font-size: 14.5px;">무료 영화 + 100편 애니 + 빙고 + 싱크로율 챌린지 + 피아노 + 스피드 퀴즈 + 방탈출 + 포토카드 + 상장까지!</p>
+    <section class="section bingo" id="bingo">
+      <div class="section-heading"><span>STAGE 2 · 장면 빙고</span></div>
+      <h2 style="text-align:center">🎯 요한복음 빙고</h2>
+      <p style="text-align:center;margin:0">영상을 보는 중 장면을 찾을 때마다 칸을 눌러 보세요.</p>
+      <div class="bingo-grid" id="bingo-grid"></div>
+      <p id="bingo-status" style="text-align:center;font-weight:900"></p>
+    </section>
+
+    <section class="section quiz" id="quiz">
+      <div class="section-heading"><span>STAGE 3 · 성경 퀴즈</span></div>
+      <h2 style="text-align:center">❓ 요한복음 퀴즈</h2>
+      <div class="quiz-card">
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="answers" id="quiz-answers"></div>
+        <p id="quiz-score" style="font-weight:900"></p>
+      </div>
+    </section>
+
+    <section class="section stamp" id="stamp">
+      <div class="section-heading"><span>STAGE 4 · 도장판</span></div>
+      <h2 style="text-align:center">🏅 100편 도전 도장판</h2>
+      <div class="progress"><div id="progress-fill"></div></div>
+      <p id="progress-text" style="text-align:center;font-weight:900"></p>
+      <div class="stamp-grid" id="stamp-grid"></div>
+      <div style="text-align:center;margin-top:12px">
+        <button class="video-tab" id="reset-stamps" type="button">도장 초기화</button>
+      </div>
+    </section>
   </div>
+  <div class="toast" id="toast" role="status"></div>
 
-  <!-- 빠른 이동 내비게이션 -->
-  <div class="quick-nav">
-    <a href="#stage-cinema" class="nav-pill">🎬 무료영화·극장</a>
-    <a href="#stage-bingo" class="nav-pill">🎯 장면빙고</a>
-    <a href="#stage-sync" class="nav-pill">🎙️ 싱크로율</a>
-    <a href="#stage-piano" class="nav-pill">🎹 말씀피아노</a>
-    <a href="#stage-speed" class="nav-pill">⏱️ 스피드퀴즈</a>
-    <a href="#stage-escape" class="nav-pill">🔐 방탈출</a>
-    <a href="#stage-tug" class="nav-pill">🪢 줄다리기</a>
-    <a href="#stage-card" class="nav-pill">💌 말씀카드</a>
-    <a href="#stage-stamp" class="nav-pill">🏅 100편도장</a>
-    <a href="#stage-guide" class="nav-pill">🔒 교사·부모가이드</a>
-  </div>
+  <script>
+    const STORAGE = {
+      bingo: 'john-bingo-v2',
+      stamps: 'john-stamps-v2'
+    };
 
-  <!-- 1. 무료 공식 영화 & 100+편 애니메이션 극장 -->
-  <div id="stage-cinema" class="section-box cinema-box">
-    <div style="text-align: center; margin-bottom: 14px;">
-      <span style="background: #ff922b; color: white; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 20px;">STAGE 1. 100% 무료 공식 영화 & 100편 극장</span>
-      <h2 style="margin: 8px 0 4px 0; font-size: 22px;">🎬 요한복음 무료 장편 영화 & 애니메이션 100편</h2>
-    </div>
+    function save(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (error) {}
+    }
+    function load(key, fallback) {
+      try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch (error) { return fallback; }
+    }
 
-    <div id="movie-btn-list" style="display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px;">
-      <button onclick="switchSearchPlaylist('LUMO Gospel of John Full Movie', this)" class="pl-btn active">🎞️ 무료 공식 영화: LUMO 요한복음 (전체)</button>
-      <button onclick="switchSearchPlaylist('어린이 예수 영화 전체보기', this)" class="pl-btn">👦 무료 장편: 어린이 예수 영화 (한국어)</button>
-      <button onclick="switchPlaylist('PLI2SV-Ojnw7nNx9btx9Ez8RcJokUzsXHl', this)" class="pl-btn">🇺🇸 영어 애니 전편 (21편)</button>
-      <button onclick="switchPlaylist('PLHZp_z2RSv21UHRQSuSeewrn_NngHK4v1', this)" class="pl-btn">🇰🇷 한국어 완결 (22편)</button>
-      <button onclick="switchSearchPlaylist('어린이 성경동화 요한복음 모음', this)" class="pl-btn">🌟 한국어 동화·랩챈트 (30+편)</button>
-      <button onclick="switchSingleVideo('P-im5JGt4PU', this)" class="pl-btn">🎵 영어 뮤지컬 풀버전</button>
-      <button onclick="openAdminAddMovie()" class="pl-btn" style="border-style: dashed; border-color: #868e96; color: #495057;">➕ 영화 추가 (교사용)</button>
-    </div>
+    function toast(message) {
+      const element = document.getElementById('toast');
+      element.textContent = message;
+      element.classList.add('show');
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => element.classList.remove('show'), 2200);
+    }
 
-    <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 18px; overflow: hidden; background: #000;">
-      <iframe id="mega-yt-player" src="https://youtube.com" title="요한복음 무료 영화관" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    </div>
-  </div>
+    document.querySelectorAll('.video-tab[data-video]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.video-tab[data-video]').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        const videoId = button.dataset.video;
+        document.getElementById('youtube-player').src =
+          `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1&autoplay=1`;
+      });
+    });
 
-  <!-- 2. 영화 속 요한복음 장면 찾기 5x5 빙고판 -->
-  <div id="stage-bingo" class="section-box bingo-box" style="text-align: center;">
-    <span style="background: #f76707; color: white; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 20px;">STAGE 2. 영화 관람 연계 놀이</span>
-    <h2 style="margin: 8px 0 4px 0; color: #d9480f; font-size: 22px;">🎯 영화 속 요한복음 명장면 5x5 빙고판!</h2>
-    <p style="margin: 0 0 12px 0; color: #495057; font-size: 14px;">영화를 보면서 해당 장면이 나올 때마다 눌러 체크하세요! <b>3줄 빙고</b> 완성 시 폭죽이 터집니다!</p>
+    const bingoItems = [
+      '세례 요한','예수의 기도','베드로','물에서 생선','겉넓은 그물','나사로 부활','어린아이','십자가','말 세례','가룟 유다',
+      '니고데모','사마리아 여인','시각 치유','연못','가족의 믿음','다섯 빵','제자들의 배','가야인','올리브 산','무덤',
+      '사랑의 계명','예수의 말씀','기적','축복','부활','빈 무덤','말씀 묵상','기도','회개','기도한 지혜',
+      '새 생명','믿음','구원','희망','교회','평안','기쁨','섬김','용서','선한 사마리아인',
+      '열매','종의 사람','형제 사랑','공동체','예배','성령','찬양','천국','생명의 빵','빛'
+    ];
+    let bingo = load(STORAGE.bingo, Array(25).fill(false));
+    if (!Array.isArray(bingo) || bingo.length !== 25) bingo = Array(25).fill(false);
+    const bingoGrid = document.getElementById('bingo-grid');
 
-    <div style="display: flex; justify-content: center; gap: 14px; align-items: center; margin-bottom: 14px; flex-wrap: wrap;">
+    function countLines(values) {
+      let count = 0;
+      for (let r=0;r<5;r++) {
+        if ([0,1,2,3,4].every(c => values[r*5+c])) count++;
+      }
+      for (let c=0;c<5;c++) {
+        if ([0,1,2,3,4].every(r => values[r*5+c])) count++;
+      }
+      if ([0,6,12,18,24].every(i => values[i])) count++;
+      if ([4,8,12,16,20].every(i => values[i])) count++;
+      return count;
+    }
+
+    function renderBingo() {
+      bingoGrid.innerHTML = '';
+      bingo.forEach((checked,index) => {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'bingo-cell' + (checked ? ' checked' : '');
+        cell.textContent = bingoItems[index];
+        cell.setAttribute('aria-pressed', checked ? 'true' : 'false');
+        cell.addEventListener('click', () => {
+          bingo[index] = !bingo[index];
+          save(STORAGE.bingo,bingo);
+          renderBingo();
+        });
+        bingoGrid.appendChild(cell);
+      });
+      const lines = countLines(bingo);
+      document.getElementById('bingo-status').textContent = lines ? `빙고 ${lines}줄 달성!` : '';
+    }
+    renderBingo();
+
+    const questions = [
+      {q:'요한복음에 나오는 예수님의 제자 중 한 사람은?', a:['베드로','모세','다윗','사울'], c:0},
+      {q:'예수님은 나사로를 어떻게 하셨나요?', a:['믿게 하셨다','살리셨다','보내셨다','가르치셨다'], c:1},
+      {q:'예수님이 기적에 쓰신 빵의 수는?', a:['둘','셋','오 개','열 개'], c:2},
+      {q:'예수님은 어디서 물과 정령을 이야기하셨나요?', a:['사마리아 우물','바다','성전 지붕','감람산 동굴'], c:0}
+    ];
+    let quizIndex = 0;
+    let quizScore = 0;
+
+    function renderQuiz() {
+      if (quizIndex >= questions.length) {
+        document.getElementById('quiz-question').textContent = '퀴즈를 모두 풀었어요!';
+        document.getElementById('quiz-answers').innerHTML = '';
+        document.getElementById('quiz-score').textContent = `점수: ${quizScore} / ${questions.length}`;
+        return;
+      }
+      const item = questions[quizIndex];
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-score').textContent = `점수: ${quizScore} / ${questions.length}`;
+      const answers = document.getElementById('quiz-answers');
+      answers.innerHTML = '';
+      item.a.forEach((text,index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'answer';
+        button.textContent = text;
+        button.addEventListener('click', () => {
+          if (button.classList.contains('correct') || button.classList.contains('wrong')) return;
+          if (index === item.c) {
+            button.classList.add('correct');
+            quizScore++;
+            toast('정답이에요! 👏');
+          } else {
+            button.classList.add('wrong');
+            answers.children[item.c].classList.add('correct');
+            toast('다음 기회에 다시 도전해요!');
+          }
+          setTimeout(() => { quizIndex++; renderQuiz(); }, 900);
+        });
+        answers.appendChild(button);
+      });
+    }
+    renderQuiz();
+
+    let stamps = load(STORAGE.stamps, Array(100).fill(false));
+    if (!Array.isArray(stamps) || stamps.length !== 100) stamps = Array(100).fill(false);
+    const stampGrid = document.getElementById('stamp-grid');
+
+    function renderStamps() {
+      stampGrid.innerHTML = '';
+      stamps.forEach((done,index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'stamp-cell' + (done ? ' done' : '');
+        button.textContent = done ? '⭐' : index + 1;
+        button.setAttribute('aria-label', `${index+1}번째 도장`);
+        button.addEventListener('click', () => {
+          stamps[index] = !stamps[index];
+          save(STORAGE.stamps,stamps);
+          renderStamps();
+        });
+        stampGrid.appendChild(button);
+      });
+      const count = stamps.filter(Boolean).length;
+      document.getElementById('progress-fill').style.width = `${count}%`;
+      document.getElementById('progress-text').textContent = `${count} / 100 도장 완성`;
+    }
+    renderStamps();
+
+    document.getElementById('reset-stamps').addEventListener('click', () => {
+      if (confirm('모든 도장을 초기화할까요?')) {
+        stamps = Array(100).fill(false);
+        save(STORAGE.stamps,stamps);
+        renderStamps();
+        toast('도장이 초기화되었습니다');
+      }
+    });
+
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener('resize', resizeCanvas); resizeCanvas();
+  </script>
+</body>
+</html>
